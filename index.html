@@ -1,0 +1,145 @@
+
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Congratulations</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fahkwang:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Fahkwang',sans-serif;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+
+.page{
+  width:100vw;
+  height:100vh;
+  height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background-image:url('bg1.png');
+  background-size:cover;
+  background-position:center;
+}
+
+.letter{
+  width:92%;
+  max-width:460px;
+  cursor:pointer;
+}
+
+.text{
+  color:#1e1e1e;
+  font-size:20px;
+  margin-top:6px;
+  cursor:pointer;
+}
+
+/* POPUP */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:20;
+}
+
+.popup img{
+  width:92%;
+  max-width:500px;
+  animation:burst .45s cubic-bezier(.2,1.4,.4,1);
+}
+
+@keyframes burst{
+  from{
+    transform:scale(.15);
+    opacity:0;
+  }
+  to{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<section class="page">
+
+  <img src="letter1.png" class="letter" id="letter">
+
+  <div class="text" id="letterText">
+    แตะเพื่อเปิดจดหมาย
+  </div>
+
+</section>
+
+<!-- POPUP -->
+<div class="popup" id="popup" onclick="closePopup()">
+  <img src="letter4.png">
+</div>
+
+<script>
+const letter = document.getElementById("letter");
+const letterText = document.getElementById("letterText");
+const popup = document.getElementById("popup");
+
+let step = 0;
+let isAnimating = false;
+
+// กดเปิดจดหมาย
+function startLetter(){
+
+  if(isAnimating) return;
+
+  // ครั้งแรก: เล่นภาพอัตโนมัติ
+  if(step === 0){
+
+    step = 1;
+    isAnimating = true;
+
+    letterText.style.display = "none";
+
+    letter.src = "letter2.png";
+
+    setTimeout(()=>{
+      letter.src = "letter3.png";
+      isAnimating = false;
+      step = 2;
+    }, 500);
+
+  }
+
+  // ครั้งที่สอง: แสดง letter4
+  else if(step === 2){
+    popup.style.display = "flex";
+  }
+}
+
+letter.onclick = startLetter;
+letterText.onclick = startLetter;
+
+// ปิด Popup
+function closePopup(){
+  popup.style.display = "none";
+}
+</script>
+
+</body>
+</html>
